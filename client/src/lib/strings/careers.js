@@ -1,0 +1,101 @@
+export const en = {
+  careers: {
+    heroEyebrow: 'Careers',
+    heroA: 'Build a ', heroHi: 'healthier India', heroB: ' with us',
+    heroSub: 'Join a mission-driven team making quality healthcare affordable for thousands of families across Uttar Pradesh.',
+    values: [
+      { title: 'Meaningful work', body: 'Every membership you sell makes healthcare more affordable for a real family.' },
+      { title: 'Room to grow', body: 'A fast-growing company with clear paths from executive to team leader and beyond.' },
+      { title: 'Supportive team', body: 'Learn on the job with mentors who want you to succeed.' },
+    ],
+    rolesEyebrow: 'Open positions',
+    rolesTitle: "Roles we're hiring for",
+    rolesSub: "Don't see a perfect fit? We'd still love to hear from you — send us your resume.",
+    roles: [
+      {
+        title: 'Sales Consultant',
+        department: 'Sales',
+        location: 'Mathura',
+        type: 'Full-time',
+        description: 'Introduce families to Arogya Bachat memberships, explain the plans, and help them get covered. Great communication and a people-first attitude go a long way here.',
+      },
+      {
+        title: 'Team Leader',
+        department: 'Field Operations',
+        location: 'Agra',
+        type: 'Full-time',
+        description: 'Lead and mentor a team of field executives, set targets, and drive membership growth across your territory. Prior team-handling experience preferred.',
+      },
+      {
+        title: 'Field Executive',
+        department: 'Field Operations',
+        location: 'Mathura',
+        type: 'Full-time',
+        description: 'Be the face of Arogya Bachat on the ground — meet families, onboard members, and support our growing partner network across the city.',
+      },
+      {
+        title: 'Customer Support',
+        department: 'Customer Support',
+        location: 'Agra',
+        type: 'Full-time',
+        description: 'Help members and partners over call and chat — answering questions about plans, cards and benefits with patience and clarity.',
+      },
+    ],
+    applyNow: 'Apply now',
+    resumeTitle: 'Email us your resume',
+    resumeBodyA: 'Send your resume to ',
+    resumeBodyB: " and tell us how you'd like to contribute.",
+    sendResume: 'Send your resume',
+  },
+};
+
+export const hi = {
+  careers: {
+    heroEyebrow: 'करियर',
+    heroA: 'हमारे साथ मिलकर एक ', heroHi: 'स्वस्थ भारत', heroB: ' बनाएँ',
+    heroSub: 'एक मिशन-प्रेरित टीम से जुड़ें, जो उत्तर प्रदेश के हज़ारों परिवारों के लिए क्वालिटी हेल्थकेयर को किफ़ायती बना रही है।',
+    values: [
+      { title: 'सार्थक काम', body: 'आपकी बेची हुई हर मेम्बरशिप किसी असली परिवार के लिए हेल्थकेयर को और किफ़ायती बनाती है।' },
+      { title: 'आगे बढ़ने का मौका', body: 'एक तेज़ी से बढ़ती कंपनी, जहाँ एग्ज़ीक्यूटिव से टीम लीडर और उससे आगे तक के रास्ते साफ़ हैं।' },
+      { title: 'सहयोगी टीम', body: 'ऐसे मेंटर के साथ काम करते हुए सीखें जो आपकी कामयाबी चाहते हैं।' },
+    ],
+    rolesEyebrow: 'उपलब्ध पद',
+    rolesTitle: 'जिन पदों के लिए हम भर्ती कर रहे हैं',
+    rolesSub: 'कोई एकदम सही पद नहीं दिख रहा? फिर भी हम आपसे ज़रूर सुनना चाहेंगे — हमें अपना रिज़्यूमे भेजें।',
+    roles: [
+      {
+        title: 'सेल्स कंसल्टेंट',
+        department: 'सेल्स',
+        location: 'मथुरा',
+        type: 'फ़ुल-टाइम',
+        description: 'परिवारों को आरोग्य बचत मेम्बरशिप के बारे में बताएँ, योजनाएँ समझाएँ और उन्हें कवर पाने में मदद करें। अच्छी बातचीत और लोगों को प्राथमिकता देने वाला नज़रिया यहाँ बहुत काम आता है।',
+      },
+      {
+        title: 'टीम लीडर',
+        department: 'फील्ड ऑपरेशंस',
+        location: 'आगरा',
+        type: 'फ़ुल-टाइम',
+        description: 'फील्ड एग्ज़ीक्यूटिव की टीम का नेतृत्व और मार्गदर्शन करें, लक्ष्य तय करें और अपने इलाके में मेम्बरशिप ग्रोथ बढ़ाएँ। टीम संभालने का पिछला अनुभव बेहतर रहेगा।',
+      },
+      {
+        title: 'फील्ड एग्ज़ीक्यूटिव',
+        department: 'फील्ड ऑपरेशंस',
+        location: 'मथुरा',
+        type: 'फ़ुल-टाइम',
+        description: 'ज़मीन पर आरोग्य बचत का चेहरा बनें — परिवारों से मिलें, सदस्यों को जोड़ें और शहर भर में हमारे बढ़ते पार्टनर नेटवर्क को सहयोग दें।',
+      },
+      {
+        title: 'कस्टमर सपोर्ट',
+        department: 'कस्टमर सपोर्ट',
+        location: 'आगरा',
+        type: 'फ़ुल-टाइम',
+        description: 'कॉल और चैट पर सदस्यों और पार्टनर की मदद करें — योजनाओं, कार्ड और लाभों से जुड़े सवालों के जवाब धैर्य और स्पष्टता के साथ दें।',
+      },
+    ],
+    applyNow: 'अभी अप्लाई करें',
+    resumeTitle: 'हमें अपना रिज़्यूमे ईमेल करें',
+    resumeBodyA: 'अपना रिज़्यूमे ',
+    resumeBodyB: ' पर भेजें और हमें बताएँ कि आप कैसे योगदान देना चाहेंगे।',
+    sendResume: 'अपना रिज़्यूमे भेजें',
+  },
+};

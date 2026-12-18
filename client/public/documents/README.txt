@@ -1,0 +1,2 @@
+Place client-provided PDFs here (GST certificate, Startup India certificate, incorporation, etc.).
+This folder is copied into the build and served at /documents/<file>.pdf — it survives rebuilds (unlike dist/).

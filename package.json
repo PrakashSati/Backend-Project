@@ -1,0 +1,19 @@
+{
+  "name": "arogya-bachat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arogya Bachat — healthcare membership platform (MERN)",
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "install:server": "npm --prefix server install",
+    "install:client": "npm --prefix client install",
+    "install:all": "npm install && npm run install:server && npm run install:client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

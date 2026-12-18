@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens: electric blue + forest green + white ─────────────────── */
+:root {
+  /* Native controls (select dropdowns, date-picker calendar, checkboxes,
+     scrollbars) follow the app theme instead of always rendering light. */
+  color-scheme: light;
+  --background: 210 40% 99%;
+  --foreground: 218 38% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 218 38% 13%;
+  --muted: 214 32% 96%;
+  --muted-foreground: 216 15% 43%;
+  --border: 214 30% 90%;
+  --input: 214 28% 87%;
+  --ring: 214 90% 50%;
+
+  --primary: 214 90% 50%;        /* electric blue — trust & medical */
+  --primary-dark: 216 84% 40%;
+  --primary-foreground: 0 0% 100%;
+
+  --accent: 150 62% 39%;         /* forest/emerald green — health & savings */
+  --accent-foreground: 0 0% 100%;
+
+  --gold: 40 92% 51%;            /* amber — star ratings only */
+  --gold-foreground: 30 40% 16%;
+
+  --success: 150 58% 38%;
+  --warning: 38 92% 50%;
+  --danger: 0 74% 52%;
+
+  --radius: 0.9rem;
+}
+
+/* ─── Dark theme (deep blue-tinted) ───────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --background: 218 42% 7%;
+  --foreground: 210 30% 92%;
+  --card: 217 33% 10%;
+  --card-foreground: 210 30% 92%;
+  --muted: 216 26% 15%;
+  --muted-foreground: 214 16% 63%;
+  --border: 216 22% 20%;
+  --input: 216 22% 24%;
+  --ring: 213 90% 60%;
+
+  --primary: 213 90% 60%;
+  --primary-dark: 214 84% 50%;
+  --primary-foreground: 218 45% 8%;
+
+  --accent: 150 58% 52%;
+  --accent-foreground: 218 45% 8%;
+
+  --gold: 40 92% 57%;
+  --gold-foreground: 30 40% 12%;
+
+  --success: 150 55% 51%;
+  --warning: 40 92% 57%;
+  --danger: 0 70% 62%;
+}
+
+* { border-color: hsl(var(--border)); }
+
+/* Smooth theme switch (colors only — not transforms, to avoid jank) */
+html.theme-anim,
+html.theme-anim body,
+html.theme-anim * {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease;
+}
+
+/* View-Transition circular reveal on theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2147483646; }
+.dark::view-transition-old(root) { z-index: 2147483646; }
+.dark::view-transition-new(root) { z-index: 1; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Guard against any single wide element scrolling the whole page sideways on
+     mobile. `clip` (not `hidden`) so it never breaks the sticky navbar. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Utilities */
+.container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+.text-gradient { @apply bg-gradient-to-r from-primary via-accent to-accent bg-clip-text text-transparent; }
+/* Gradient text with a slow moving sheen — for the hero highlight word. */
+.text-gradient-shine {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 25%, hsl(var(--gold)) 45%, hsl(var(--accent)) 65%, hsl(var(--primary)) 100%);
+  background-size: 200% auto;
+}
+.text-gradient-gold { @apply bg-gradient-to-r from-gold to-amber-500 bg-clip-text text-transparent; }
+
+.glass { @apply bg-white/70 backdrop-blur-md border border-white/60; }
+
+/* Premium button — diagonal shine sweep on hover */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, hsl(0 0% 100% / 0.45) 50%, transparent 70%);
+  transform: translateX(-160%) skewX(-14deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-shine:hover::after { transform: translateX(160%) skewX(-14deg); }
+.btn-shine > * { position: relative; z-index: 2; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: hsl(214 22% 82%); border-radius: 999px; border: 2px solid hsl(var(--background)); }
+::-webkit-scrollbar-thumb:hover { background: hsl(214 26% 70%); }
+
+/* Focus ring */
+:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 4px; }
+/* Fields whose focus ring is drawn by their wrapper (search shells) must not
+   paint a second, offset outline on top of the wrapper's focus-within ring. */
+.focus-shell-field:focus-visible { outline: none; }
+
+/* Shimmer skeleton */
+.skeleton { @apply relative overflow-hidden bg-muted; }
+.skeleton::after {
+  content: ''; @apply absolute inset-0;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.6), transparent);
+  transform: translateX(-100%); animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.dark .skeleton::after { background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.06), transparent); }
+
+/* ─── ECG / heartbeat intro loader ────────────────────────────────────────── */
+@keyframes ecg-draw {
+  0%   { stroke-dashoffset: 100; }
+  70%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes ecg-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.06); opacity: 0.92; }
+}
+@keyframes ecg-sweep {
+  0%   { transform: translateX(-30%); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+.ecg-path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ecg-draw 2.1s cubic-bezier(0.45,0,0.25,1) forwards; }
+.ecg-blip { animation: ecg-sweep 2s cubic-bezier(0.45,0,0.25,1) forwards; }
+.ecg-logo { animation: ecg-pulse 1.3s ease-in-out infinite; }
+
+/* Marquee: pause on hover */
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Reduced motion kills the loader animations too */
+@media (prefers-reduced-motion: reduce) {
+  .ecg-path, .ecg-blip, .ecg-logo, .marquee-track { animation: none !important; }
+  .ecg-path { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /api
+Disallow: /verify
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /verify-otp
+Disallow: /activate
+Disallow: /auth
+
+Sitemap: https://arogyabachat.com/sitemap.xml
